@@ -45,7 +45,7 @@ def stock_sse_summary() -> dict:
     if type(result) is pandas.core.frame.DataFrame:
         result = result[:min(MAX_DATA_ROW, len(result))]
 
-    return result.to_dict(orient="records")
+    return { "data": result.to_dict(orient="records")}
 # 工具函数：深圳证券交易所证券类别统计
 @mcp.tool()
 def stock_szse_summary(date: str) -> dict:
@@ -63,7 +63,7 @@ def stock_szse_summary(date: str) -> dict:
     result = ak.stock_szse_summary(date=date)
     if type(result) is pandas.core.frame.DataFrame:
         result = result[:min(MAX_DATA_ROW, len(result))]
-    return result.to_dict(orient="records")
+    return { "data": result.to_dict(orient="records")}
 
 # 工具函数：深圳证券交易所地区交易排序
 @mcp.tool()
@@ -82,7 +82,7 @@ def stock_szse_area_summary(date: str) -> dict:
     result = ak.stock_szse_area_summary(date=date)
     if type(result) is pandas.core.frame.DataFrame:
         result = result[:min(MAX_DATA_ROW, len(result))]
-    return result.to_dict(orient="records")
+    return { "data": result.to_dict(orient="records")}
 
 # 工具函数：深圳证券交易所股票行业成交数据
 @mcp.tool()
@@ -102,7 +102,7 @@ def stock_szse_sector_summary(symbol: str, date: str) -> dict:
     result = ak.stock_szse_sector_summary(symbol=symbol, date=date)
     if type(result) is pandas.core.frame.DataFrame:
         result = result[:min(MAX_DATA_ROW, len(result))]
-    return result.to_dict(orient="records")
+    return { "data": result.to_dict(orient="records")}
 
 # 工具函数：风险警示板股票行情
 @mcp.tool()
@@ -118,7 +118,7 @@ def stock_zh_a_st_em() -> dict:
     result = ak.stock_zh_a_st_em()
     if type(result) is pandas.core.frame.DataFrame:
         result = result[:min(MAX_DATA_ROW, len(result))]
-    return result.to_dict(orient="records")
+    return { "data": result.to_dict(orient="records")}
 
 # 工具函数：新股行情数据
 @mcp.tool()
@@ -134,7 +134,7 @@ def stock_zh_a_new_em() -> dict:
     result = ak.stock_zh_a_new_em()
     if type(result) is pandas.core.frame.DataFrame:
         result = result[:min(MAX_DATA_ROW, len(result))]
-    return result.to_dict(orient="records")
+    return { "data": result.to_dict(orient="records")}
 
 # 工具函数：新股上市首日数据
 @mcp.tool()
@@ -150,7 +150,7 @@ def stock_xgsr_ths() -> dict:
     result = ak.stock_xgsr_ths()
     if type(result) is pandas.core.frame.DataFrame:
         result = result[:min(MAX_DATA_ROW, len(result))]
-    return result.to_dict(orient="records")
+    return { "data": result.to_dict(orient="records")}
 
 # 工具函数：科创板股票历史行情数据
 @mcp.tool()
@@ -175,7 +175,7 @@ def stock_zh_kcb_daily(symbol: str, adjust: str = "") -> dict:
     result = ak.stock_zh_kcb_daily(symbol=symbol, adjust=adjust)
     if type(result) is pandas.core.frame.DataFrame:
         result = result[:min(MAX_DATA_ROW, len(result))]
-    return result.to_dict(orient="records")
+    return { "data": result.to_dict(orient="records")}
 
 # 工具函数：A+H股历史行情数据
 @mcp.tool()
@@ -200,7 +200,7 @@ def stock_zh_ah_daily(symbol: str, start_year: str, end_year: str, adjust: str =
     result = ak.stock_zh_ah_daily(symbol=symbol, start_year=start_year, end_year=end_year, adjust=adjust)
     if type(result) is pandas.core.frame.DataFrame:
         result = result[:min(MAX_DATA_ROW, len(result))]
-    return result.to_dict(orient="records")
+    return { "data": result.to_dict(orient="records")}
 
 # 工具函数：美股历史行情数据
 @mcp.tool()
@@ -226,7 +226,7 @@ def stock_us_hist(symbol: str, period: str = "daily", start_date: str = "", end_
     result = ak.stock_us_hist(symbol=symbol, period=period, start_date=start_date, end_date=end_date, adjust=adjust)
     if type(result) is pandas.core.frame.DataFrame:
         result = result[:min(MAX_DATA_ROW, len(result))]
-    return result.to_dict(orient="records")
+    return { "data": result.to_dict(orient="records")}
 
 # 工具函数：美股分时行情数据
 @mcp.tool()
@@ -247,7 +247,7 @@ def stock_us_hist_min_em(symbol: str, start_date: str = "1979-09-01 09:32:00", e
     result = ak.stock_us_hist_min_em(symbol=symbol, start_date=start_date, end_date=end_date)
     if type(result) is pandas.core.frame.DataFrame:
         result = result[:min(MAX_DATA_ROW, len(result))]
-    return result.to_dict(orient="records")
+    return { "data": result.to_dict(orient="records")}
 
 # 工具函数：A股分时行情数据
 @mcp.tool()
@@ -266,7 +266,7 @@ def stock_bid_ask_em(symbol: str) -> dict:
     result = ak.stock_bid_ask_em(symbol=symbol)
     if type(result) is pandas.core.frame.DataFrame:
         result = result[:min(MAX_DATA_ROW, len(result))]
-    return result.to_dict(orient="records")
+    return { "data": result.to_dict(orient="records")}
 # 工具函数：港股分时行情数据
 @mcp.tool()
 def stock_hk_hist_min_em(symbol: str, period: str = "5", adjust: str = "", 
@@ -294,7 +294,7 @@ def stock_hk_hist_min_em(symbol: str, period: str = "5", adjust: str = "",
                                    start_date=start_date, end_date=end_date)
     if type(result) is pandas.core.frame.DataFrame:
         result = result[:min(MAX_DATA_ROW, len(result))]
-    return result.to_dict(orient="records")
+    return { "data": result.to_dict(orient="records")}
 
 # 工具函数：上市公司主营构成
 @mcp.tool()
@@ -313,7 +313,7 @@ def stock_zygc_em(symbol: str) -> dict:
     result = ak.stock_zygc_em(symbol=symbol)
     if type(result) is pandas.core.frame.DataFrame:
         result = result[:min(MAX_DATA_ROW, len(result))]
-    return result.to_dict(orient="records")
+    return { "data": result.to_dict(orient="records")}
 
 # 工具函数：主力控盘与机构参与度
 @mcp.tool()
@@ -332,7 +332,7 @@ def stock_comment_detail_zlkp_jgcyd_em(symbol: str) -> dict:
     result = ak.stock_comment_detail_zlkp_jgcyd_em(symbol=symbol)
     if type(result) is pandas.core.frame.DataFrame:
         result = result[:min(MAX_DATA_ROW, len(result))]
-    return result.to_dict(orient="records")
+    return { "data": result.to_dict(orient="records")}
 
 # 工具函数：个股新闻资讯
 @mcp.tool()
@@ -351,7 +351,7 @@ def stock_news_em(symbol: str) -> dict:
     result = ak.stock_news_em(symbol=symbol)
     if type(result) is pandas.core.frame.DataFrame:
         result = result[:min(MAX_DATA_ROW, len(result))]
-    return result.to_dict(orient="records")
+    return { "data": result.to_dict(orient="records")}
 
 # 工具函数：财经内容精选
 @mcp.tool()
@@ -367,7 +367,7 @@ def stock_news_main_cx() -> dict:
     result = ak.stock_news_main_cx()
     if type(result) is pandas.core.frame.DataFrame:
         result = result[:min(MAX_DATA_ROW, len(result))]
-    return result.to_dict(orient="records")
+    return { "data": result.to_dict(orient="records")}
 
 # 工具函数：个股资金流数据
 @mcp.tool()
@@ -391,7 +391,7 @@ def stock_fund_flow_individual(symbol: str) -> dict:
     result = ak.stock_fund_flow_individual(symbol=symbol)
     if type(result) is pandas.core.frame.DataFrame:
         result = result[:min(MAX_DATA_ROW, len(result))]
-    return result.to_dict(orient="records")
+    return { "data": result.to_dict(orient="records")}
 
 # 工具函数：雪球股票热度关注排行榜
 @mcp.tool()
@@ -412,7 +412,7 @@ def stock_hot_follow_xq(symbol: str) -> dict:
     result = ak.stock_hot_follow_xq(symbol=symbol)
     if type(result) is pandas.core.frame.DataFrame:
         result = result[:min(MAX_DATA_ROW, len(result))]
-    return result.to_dict(orient="records")
+    return { "data": result.to_dict(orient="records")}
 
 # 工具函数：百度热搜股票数据
 @mcp.tool()
@@ -439,7 +439,7 @@ def stock_hot_search_baidu(symbol: str, date: str, time: str) -> dict:
     result = ak.stock_hot_search_baidu(symbol=symbol, date=date, time=time)
     if type(result) is pandas.core.frame.DataFrame:
         result = result[:min(MAX_DATA_ROW, len(result))]
-    return result.to_dict(orient="records")
+    return { "data": result.to_dict(orient="records")}
 
 # 工具函数：富途牛牛快讯数据
 @mcp.tool()
@@ -455,7 +455,7 @@ def stock_info_global_futu() -> dict:
     result = ak.stock_info_global_futu()
     if type(result) is pandas.core.frame.DataFrame:
         result = result[:min(MAX_DATA_ROW, len(result))]
-    return result.to_dict(orient="records")
+    return { "data": result.to_dict(orient="records")}
 # 工具函数：A+H股实时行情数据
 @mcp.tool()
 def stock_zh_ah_spot() -> dict:
@@ -470,7 +470,7 @@ def stock_zh_ah_spot() -> dict:
     result = ak.stock_zh_ah_spot()
     if type(result) is pandas.core.frame.DataFrame:
         result = result[:min(MAX_DATA_ROW, len(result))]
-    return result.to_dict(orient="records")
+    return { "data": result.to_dict(orient="records")}
 
 # 工具函数：科创板实时行情数据
 @mcp.tool()
@@ -486,7 +486,7 @@ def stock_zh_kcb_spot() -> dict:
     result = ak.stock_zh_kcb_spot()
     if type(result) is pandas.core.frame.DataFrame:
         result = result[:min(MAX_DATA_ROW, len(result))]
-    return result.to_dict(orient="records")
+    return { "data": result.to_dict(orient="records")}
 
 # 工具函数：美股实时行情数据
 @mcp.tool()
@@ -502,7 +502,7 @@ def stock_us_spot_em() -> dict:
     result = ak.stock_us_spot_em()
     if type(result) is pandas.core.frame.DataFrame:
         result = result[:min(MAX_DATA_ROW, len(result))]
-    return result.to_dict(orient="records")
+    return { "data": result.to_dict(orient="records")}
 
 # 工具函数：黄金连续期货历史数据
 @mcp.tool()
@@ -524,7 +524,7 @@ def futures_au0_main_sina(start_date: str = "1979-09-01 09:32:00", end_date: str
         length = len(result);
         startIndex = length - MAX_DATA_ROW  if MAX_DATA_ROW < length else 0
         result = result[startIndex:length]
-    return result.to_dict(orient="records")
+    return { "data": result.to_dict(orient="records")}
 
 def main():
     mcp.run()
