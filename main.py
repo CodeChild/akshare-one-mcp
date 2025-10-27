@@ -504,6 +504,28 @@ def stock_us_spot_em() -> dict:
         result = result[:min(MAX_DATA_ROW, len(result))]
     return result.to_dict(orient="records")
 
+# 工具函数：黄金连续期货历史数据
+@mcp.tool()
+def futures_au0_main_sina(start_date: str = "1979-09-01 09:32:00", end_date: str = "2222-01-01 09:32:00") -> dict:
+    """黄金连续期货历史数据
+    
+    数据来源: 新浪财经-期货-主力连续合约历史数据
+    网址: https://vip.stock.finance.sina.com.cn/quotes_service/view/qihuohangqing.html#titlePos_0
+
+    Args:
+        start_date: 开始日期时间，格式为"YYYY-MM-DD"，默认"1979-09-01"
+        end_date: 结束日期时间，格式为"YYYY-MM-DD"，默认"2222-01-01"
+    
+    Returns:
+        dict: 包含黄金连续期货历史数据的字典，包括代码、价格、成交量、市值等
+    """
+    result = ak.futures_main_sina(symbol="AU0", start_date=start_date, end_date=end_date)
+    if type(result) is pandas.core.frame.DataFrame:
+        length = len(result);
+        startIndex = length - MAX_DATA_ROW  if MAX_DATA_ROW < length else 0
+        result = result[startIndex:length]
+    return result.to_dict(orient="records")
+
 def main():
     mcp.run()
 
